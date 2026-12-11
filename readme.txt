@@ -4,7 +4,7 @@ Tags: woocommerce, bkash, nagad, rocket, payment gateway
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,9 @@ The customer pays only the delivery charge in advance by mobile banking and pays
 3. Order page with TrxID verification
 
 == Changelog ==
+
+= 1.3.2 =
+* WordPress.org submission polish: text domain and output escaping fixes.
 
 = 1.3.1 =
 * English translations completed for the settings export/import box.
