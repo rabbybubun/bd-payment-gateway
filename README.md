@@ -2,7 +2,7 @@
 
 bKash, Nagad, Rocket and custom Send Money gateways for WooCommerce with TrxID verification.
 
-**Version:** 1.3.3 · **Author:** [Md. Rabby Islam](https://smrabby.com) · **License:** GPLv2 or later
+**Version:** 1.3.5 · **Author:** [Md. Rabby Islam](https://smrabby.com) · **License:** GPLv2 or later
 
 ## Features
 
