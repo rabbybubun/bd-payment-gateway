@@ -3,7 +3,7 @@
  * Plugin Name:       BD Payment Gateway – bKash, Nagad, Rocket for WooCommerce
  * Plugin URI:        https://bdplugins.smrabby.com
  * Description:       Accept bKash, Nagad and Rocket payments in WooCommerce with Bangla instructions, QR code, TrxID verification, partial (advance + COD) payments and gateway fees.
- * Version:           1.3.3
+ * Version:           1.3.5
  * Author:            Md. Rabby Islam
  * Author URI:        https://smrabby.com
  * License:           GPL-2.0-or-later
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BDPG_VERSION', '1.3.3' );
+define( 'BDPG_VERSION', '1.3.5' );
 
 function bdpg_trxid_used( $trxid, $exclude_order_id = 0 ) {
 	$trxid = sanitize_text_field( $trxid );
@@ -372,24 +372,24 @@ add_action( 'woocommerce_blocks_loaded', function () {
 /* ---------- BD Plugins shared admin menu ---------- */
 if ( ! function_exists( 'bdplugins_register_parent_menu' ) ) {
 	function bdplugins_register_parent_menu() {
-		if ( isset( $GLOBALS['admin_page_hooks']['bd-payment-gateway'] ) ) {
+		if ( isset( $GLOBALS['admin_page_hooks']['bd-plugins'] ) ) {
 			return;
 		}
 		add_menu_page(
 			__( 'BD Plugins', 'bd-payment-gateway' ),
 			__( 'BD Plugins', 'bd-payment-gateway' ),
 			'manage_woocommerce',
-			'bd-payment-gateway',
+			'bd-plugins',
 			'bdplugins_overview_page',
 			'dashicons-store',
 			56
 		);
 		add_submenu_page(
-			'bd-payment-gateway',
+			'bd-plugins',
 			__( 'Overview', 'bd-payment-gateway' ),
 			__( 'Overview', 'bd-payment-gateway' ),
 			'manage_woocommerce',
-			'bd-payment-gateway',
+			'bd-plugins',
 			'bdplugins_overview_page'
 		);
 	}
@@ -501,14 +501,14 @@ if ( ! function_exists( 'bdplugins_register_parent_menu' ) ) {
 add_action( 'admin_menu', function () {
 	bdplugins_register_parent_menu();
 	add_submenu_page(
-		'bd-payment-gateway',
+		'bd-plugins',
 		__( 'BD Payment Gateway', 'bd-payment-gateway' ),
-		__( 'Payment Gateway', 'bd-payment-gateway' ),
+		__( 'BD Payment Gateway', 'bd-payment-gateway' ),
 		'manage_woocommerce',
 		'bd-payment-gateway',
 		'bdpg_menu_page'
 	);
-} );
+}, 15 );
 
 function bdpg_menu_page() {
 	if ( isset( $_POST['bdpg_add_gateway'] ) && check_admin_referer( 'bdpg_gateways' ) ) {
