@@ -4,7 +4,7 @@ Tags: woocommerce, bkash, nagad, rocket, payment gateway
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,33 @@ The customer pays only the delivery charge in advance by mobile banking and pays
 3. Order page with TrxID verification
 
 == Changelog ==
+
+= 1.3.0 =
+* Settings export/import (JSON); EN/BN language toggle; Overview analytics and language switcher.
+
+= 1.2.5 =
+* Block checkout script now registers every gateway (built-in and custom) from the live gateway list.
+
+= 1.2.4 =
+* Custom gateways now register for block checkout like the built-in ones.
+
+= 1.2.3 =
+* Overview plugin cards now show each plugin's own logo.
+
+= 1.2.2 =
+* Overview: inactive suite plugins can be activated, and missing ones installed/downloaded, directly from the Overview cards. Overview works with any single suite plugin active.
+
+= 1.2.1 =
+* Overview cards redesigned (gradient support card, service checklist, developer stats).
+
+= 1.2.0 =
+* Add unlimited custom gateways (Upay, bank, any brand) from the BD Plugins → Payment Gateway page: each becomes a real WooCommerce gateway with the Send Money + TrxID flow, editable name/colour, deletable. Rocket card now listed too.
+
+= 1.1.1 =
+* Overview page now includes support, services and developer cards.
+
+= 1.1.0 =
+* Added under the new shared "BD Plugins" admin menu with a gateway settings hub page.
 
 = 1.0.0 =
 * Initial release
