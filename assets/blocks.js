@@ -3,7 +3,7 @@
 	var registry = window.wc && window.wc.wcBlocksRegistry;
 	var settings = window.wc && window.wc.wcSettings;
 	if (!registry || !settings) return;
-	['bdpg_bkash', 'bdpg_nagad', 'bdpg_rocket'].forEach(function (name) {
+	(window.bdpgBlockIds || ['bdpg_bkash', 'bdpg_nagad', 'bdpg_rocket']).forEach(function (name) {
 		var data = settings.getSetting(name + '_data', {});
 		var Content = function () {
 			return wp.element.createElement('div', null,
