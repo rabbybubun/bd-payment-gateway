@@ -3,7 +3,7 @@
  * Plugin Name:       BD Payment Gateway – bKash, Nagad, Rocket for WooCommerce
  * Plugin URI:        https://smrabby.com
  * Description:       Accept bKash, Nagad and Rocket payments in WooCommerce with Bangla instructions, QR code, TrxID verification, partial (advance + COD) payments and gateway fees.
- * Version:           1.3.1
+ * Version:           1.3.2
  * Author:            Md. Rabby Islam
  * Author URI:        https://smrabby.com
  * License:           GPL-2.0-or-later
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BDPG_VERSION', '1.3.1' );
+define( 'BDPG_VERSION', '1.3.2' );
 
 function bdpg_trxid_used( $trxid, $exclude_order_id = 0 ) {
 	$trxid = sanitize_text_field( $trxid );
@@ -372,38 +372,38 @@ add_action( 'woocommerce_blocks_loaded', function () {
 /* ---------- BD Plugins shared admin menu ---------- */
 if ( ! function_exists( 'bdplugins_register_parent_menu' ) ) {
 	function bdplugins_register_parent_menu() {
-		if ( isset( $GLOBALS['admin_page_hooks']['bd-plugins'] ) ) {
+		if ( isset( $GLOBALS['admin_page_hooks']['bd-payment-gateway'] ) ) {
 			return;
 		}
 		add_menu_page(
-			__( 'BD Plugins', 'bd-plugins' ),
-			__( 'BD Plugins', 'bd-plugins' ),
+			__( 'BD Plugins', 'bd-payment-gateway' ),
+			__( 'BD Plugins', 'bd-payment-gateway' ),
 			'manage_woocommerce',
-			'bd-plugins',
+			'bd-payment-gateway',
 			'bdplugins_overview_page',
 			'dashicons-store',
 			56
 		);
 		add_submenu_page(
-			'bd-plugins',
-			__( 'Overview', 'bd-plugins' ),
-			__( 'Overview', 'bd-plugins' ),
+			'bd-payment-gateway',
+			__( 'Overview', 'bd-payment-gateway' ),
+			__( 'Overview', 'bd-payment-gateway' ),
 			'manage_woocommerce',
-			'bd-plugins',
+			'bd-payment-gateway',
 			'bdplugins_overview_page'
 		);
 	}
 	function bdplugins_overview_page() {
 		$plugins = array(
-			array( 'slug' => 'bd-cod-suite', 'file' => 'bd-cod-suite/bd-cod-suite.php', 'name' => 'BD COD Suite', 'desc' => __( 'COD অর্ডার সুরক্ষা, জেলাভিত্তিক ডেলিভারি চার্জ, ফেক অর্ডার ব্লক।', 'bd-plugins' ), 'url' => admin_url( 'admin.php?page=bd-cod-suite' ) ),
-			array( 'slug' => 'bd-payment-gateway', 'file' => 'bd-payment-gateway/bd-payment-gateway.php', 'name' => 'BD Payment Gateway', 'desc' => __( 'bKash ও Nagad Send Money পেমেন্ট, TrxID যাচাই।', 'bd-plugins' ), 'url' => admin_url( 'admin.php?page=bd-payment-gateway' ) ),
-			array( 'slug' => 'bd-bangla-invoice', 'file' => 'bd-bangla-invoice/bd-bangla-invoice.php', 'name' => 'BD Bangla Invoice', 'desc' => __( 'বাংলা PDF ইনভয়েস, পেমেন্ট মেথড ও স্বাক্ষর।', 'bd-plugins' ), 'url' => admin_url( 'admin.php?page=bd-bangla-invoice' ) ),
+			array( 'slug' => 'bd-cod-suite', 'file' => 'bd-cod-suite/bd-cod-suite.php', 'name' => 'BD COD Suite', 'desc' => __( 'COD অর্ডার সুরক্ষা, জেলাভিত্তিক ডেলিভারি চার্জ, ফেক অর্ডার ব্লক।', 'bd-payment-gateway' ), 'url' => admin_url( 'admin.php?page=bd-cod-suite' ) ),
+			array( 'slug' => 'bd-payment-gateway', 'file' => 'bd-payment-gateway/bd-payment-gateway.php', 'name' => 'BD Payment Gateway', 'desc' => __( 'bKash ও Nagad Send Money পেমেন্ট, TrxID যাচাই।', 'bd-payment-gateway' ), 'url' => admin_url( 'admin.php?page=bd-payment-gateway' ) ),
+			array( 'slug' => 'bd-bangla-invoice', 'file' => 'bd-bangla-invoice/bd-bangla-invoice.php', 'name' => 'BD Bangla Invoice', 'desc' => __( 'বাংলা PDF ইনভয়েস, পেমেন্ট মেথড ও স্বাক্ষর।', 'bd-payment-gateway' ), 'url' => admin_url( 'admin.php?page=bd-bangla-invoice' ) ),
 		);
-		echo '<div class="wrap"><h1>' . esc_html__( 'BD Plugins', 'bd-plugins' ) . '</h1>';
-		echo '<p>' . esc_html__( 'বাংলাদেশি WooCommerce স্টোরের জন্য তৈরি প্লাগিন স্যুট — Md. Rabby Islam', 'bd-plugins' ) . '</p>';
+		echo '<div class="wrap"><h1>' . esc_html__( 'BD Plugins', 'bd-payment-gateway' ) . '</h1>';
+		echo '<p>' . esc_html__( 'বাংলাদেশি WooCommerce স্টোরের জন্য তৈরি প্লাগিন স্যুট — Md. Rabby Islam', 'bd-payment-gateway' ) . '</p>';
 		$bdp_lang = get_option( 'bdplugins_lang', 'bn' );
 		$bdp_nonce = wp_create_nonce( 'bdplugins_lang' );
-		echo '<p style="margin:10px 0 2px;">' . esc_html__( 'ভাষা / Language:', 'bd-plugins' ) . ' ';
+		echo '<p style="margin:10px 0 2px;">' . esc_html__( 'ভাষা / Language:', 'bd-payment-gateway' ) . ' ';
 		foreach ( array( 'bn' => 'বাংলা', 'en' => 'English' ) as $lc => $ll ) {
 			$style = ( $bdp_lang === $lc ) ? 'background:#122e5e;color:#fff;border-color:#122e5e;' : '';
 			echo '<a class="button button-small" style="' . esc_attr( $style ) . '" href="' . esc_url( admin_url( 'admin-post.php?action=bdplugins_set_lang&lang=' . $lc . '&_wpnonce=' . $bdp_nonce ) ) . '">' . esc_html( $ll ) . '</a> ';
@@ -420,10 +420,10 @@ if ( ! function_exists( 'bdplugins_register_parent_menu' ) ) {
 			}
 			$blocked_total = count( (array) get_option( 'bdcs_block_log', array() ) );
 			$stats = array(
-				array( __( 'আজকের অর্ডার', 'bd-plugins' ), count( $orders_today ) ),
-				array( __( 'আজকের COD অর্ডার', 'bd-plugins' ), $cod_today ),
-				array( __( 'আজকের অগ্রিম সংগ্রহ', 'bd-plugins' ), '৳' . number_format_i18n( $advance_today ) ),
-				array( __( 'ব্লক হওয়া অর্ডার (মোট)', 'bd-plugins' ), $blocked_total ),
+				array( __( 'আজকের অর্ডার', 'bd-payment-gateway' ), count( $orders_today ) ),
+				array( __( 'আজকের COD অর্ডার', 'bd-payment-gateway' ), $cod_today ),
+				array( __( 'আজকের অগ্রিম সংগ্রহ', 'bd-payment-gateway' ), '৳' . number_format_i18n( $advance_today ) ),
+				array( __( 'ব্লক হওয়া অর্ডার (মোট)', 'bd-payment-gateway' ), $blocked_total ),
 			);
 			echo '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;max-width:1000px;margin-top:14px;">';
 			foreach ( $stats as $st ) {
@@ -442,18 +442,18 @@ if ( ! function_exists( 'bdplugins_register_parent_menu' ) ) {
 			$installed = file_exists( WP_PLUGIN_DIR . '/' . $p['file'] );
 			$data    = $installed ? get_plugin_data( WP_PLUGIN_DIR . '/' . $p['file'] ) : array( 'Version' => '' );
 			echo '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;box-shadow:0 4px 16px rgba(15,23,42,.06);">';
-			echo '<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">' . ( isset( $bdp_logos[ $p['slug'] ] ) ? $bdp_logos[ $p['slug'] ] : '' ) . '<h2 style="margin:0;">' . esc_html( $p['name'] ) . '</h2></div>';
+			echo '<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">' . ( isset( $bdp_logos[ $p['slug'] ] ) ? wp_kses_post( $bdp_logos[ $p['slug'] ] ) : '' ) . '<h2 style="margin:0;">' . esc_html( $p['name'] ) . '</h2></div>';
 			echo '<p style="color:#475569;">' . esc_html( $p['desc'] ) . '</p>';
-			echo '<p>' . ( $active ? '<span style="color:#16a34a;font-weight:600;">● ' . esc_html__( 'Active', 'bd-plugins' ) . '</span> · v' . esc_html( $data['Version'] ) : ( $installed ? '<span style="color:#d97706;font-weight:600;">● ' . esc_html__( 'Installed, Inactive', 'bd-plugins' ) . '</span> · v' . esc_html( $data['Version'] ) : '<span style="color:#94a3b8;">○ ' . esc_html__( 'Not installed', 'bd-plugins' ) . '</span>' ) ) . '</p>';
+			echo '<p>' . ( $active ? '<span style="color:#16a34a;font-weight:600;">● ' . esc_html__( 'Active', 'bd-payment-gateway' ) . '</span> · v' . esc_html( $data['Version'] ) : ( $installed ? '<span style="color:#d97706;font-weight:600;">● ' . esc_html__( 'Installed, Inactive', 'bd-payment-gateway' ) . '</span> · v' . esc_html( $data['Version'] ) : '<span style="color:#94a3b8;">○ ' . esc_html__( 'Not installed', 'bd-payment-gateway' ) . '</span>' ) ) . '</p>';
 			if ( $active ) {
-				echo '<a class="button button-primary" href="' . esc_url( $p['url'] ) . '">' . esc_html__( 'সেটিংস', 'bd-plugins' ) . '</a>';
+				echo '<a class="button button-primary" href="' . esc_url( $p['url'] ) . '">' . esc_html__( 'সেটিংস', 'bd-payment-gateway' ) . '</a>';
 			} elseif ( $installed ) {
 				$activate_url = wp_nonce_url( admin_url( 'plugins.php?action=activate&plugin=' . $p['file'] ), 'activate-plugin_' . $p['file'] );
-				echo '<a class="button button-primary" href="' . esc_url( $activate_url ) . '">' . esc_html__( 'Activate করুন', 'bd-plugins' ) . '</a>';
+				echo '<a class="button button-primary" href="' . esc_url( $activate_url ) . '">' . esc_html__( 'Activate করুন', 'bd-payment-gateway' ) . '</a>';
 			} else {
 				$install_url = admin_url( 'plugin-install.php?s=' . $p['slug'] . '&tab=search&type=term' );
-				echo '<a class="button button-primary" href="' . esc_url( $install_url ) . '">' . esc_html__( 'Install করুন', 'bd-plugins' ) . '</a> ';
-				echo '<a class="button" target="_blank" rel="noopener" href="https://smrabby.com">' . esc_html__( 'ডাউনলোড', 'bd-plugins' ) . '</a>';
+				echo '<a class="button button-primary" href="' . esc_url( $install_url ) . '">' . esc_html__( 'Install করুন', 'bd-payment-gateway' ) . '</a> ';
+				echo '<a class="button" target="_blank" rel="noopener" href="https://smrabby.com">' . esc_html__( 'ডাউনলোড', 'bd-payment-gateway' ) . '</a>';
 			}
 			echo '</div>';
 		}
@@ -463,34 +463,34 @@ if ( ! function_exists( 'bdplugins_register_parent_menu' ) ) {
 		echo '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;max-width:1000px;margin-top:16px;align-items:stretch;">';
 		// Support card
 		echo '<div class="bdp-card" style="background:linear-gradient(135deg,#122e5e,#1d4ed8);color:#fff;">';
-		echo '<h2 style="color:#fff;"><span class="dashicons dashicons-format-chat" style="font-size:22px;width:22px;height:22px;"></span>' . esc_html__( 'সাপোর্ট দরকার?', 'bd-plugins' ) . '</h2>';
-		echo '<p style="color:#dbeafe;line-height:1.6;">' . esc_html__( 'সেটআপ, কাস্টমাইজেশন বা কোনো সমস্যায় সরাসরি যোগাযোগ করুন — বাংলায় সাপোর্ট পাবেন।', 'bd-plugins' ) . '</p>';
-		echo '<p><a class="button" style="background:#25d366;border-color:#25d366;color:#fff;font-weight:700;padding:6px 18px;border-radius:8px;" target="_blank" rel="noopener" href="https://wa.me/8801306968286?text=' . rawurlencode( 'আসসালামু আলাইকুম, BD Plugins নিয়ে সাপোর্ট দরকার।' ) . '">💬 ' . esc_html__( 'WhatsApp-এ মেসেজ করুন', 'bd-plugins' ) . '</a></p>';
-		echo '<p style="color:#dbeafe;margin:0;">✉ ' . esc_html__( 'ইমেইল:', 'bd-plugins' ) . ' <a style="color:#fff;font-weight:600;" href="mailto:rabbyislam.tech@gmail.com">rabbyislam.tech@gmail.com</a></p>';
-		echo '<p style="color:#bfdbfe;font-size:12.5px;margin-top:12px;">' . esc_html__( 'সাধারণত একই দিনে উত্তর পাবেন (সকাল ৯টা – রাত ১০টা)।', 'bd-plugins' ) . '</p>';
+		echo '<h2 style="color:#fff;"><span class="dashicons dashicons-format-chat" style="font-size:22px;width:22px;height:22px;"></span>' . esc_html__( 'সাপোর্ট দরকার?', 'bd-payment-gateway' ) . '</h2>';
+		echo '<p style="color:#dbeafe;line-height:1.6;">' . esc_html__( 'সেটআপ, কাস্টমাইজেশন বা কোনো সমস্যায় সরাসরি যোগাযোগ করুন — বাংলায় সাপোর্ট পাবেন।', 'bd-payment-gateway' ) . '</p>';
+		echo '<p><a class="button" style="background:#25d366;border-color:#25d366;color:#fff;font-weight:700;padding:6px 18px;border-radius:8px;" target="_blank" rel="noopener" href="https://wa.me/8801306968286?text=' . rawurlencode( 'আসসালামু আলাইকুম, BD Plugins নিয়ে সাপোর্ট দরকার।' ) . '">💬 ' . esc_html__( 'WhatsApp-এ মেসেজ করুন', 'bd-payment-gateway' ) . '</a></p>';
+		echo '<p style="color:#dbeafe;margin:0;">✉ ' . esc_html__( 'ইমেইল:', 'bd-payment-gateway' ) . ' <a style="color:#fff;font-weight:600;" href="mailto:rabbyislam.tech@gmail.com">rabbyislam.tech@gmail.com</a></p>';
+		echo '<p style="color:#bfdbfe;font-size:12.5px;margin-top:12px;">' . esc_html__( 'সাধারণত একই দিনে উত্তর পাবেন (সকাল ৯টা – রাত ১০টা)।', 'bd-payment-gateway' ) . '</p>';
 		echo '</div>';
 		// Services card
 		echo '<div class="bdp-card" style="background:#fff;border:1px solid #e2e8f0;">';
-		echo '<h2 style="color:#122e5e;"><span class="dashicons dashicons-admin-site" style="font-size:22px;width:22px;height:22px;color:#16a34a;"></span>' . esc_html__( 'আমাদের সার্ভিস', 'bd-plugins' ) . '</h2>';
-		echo '<p style="color:#475569;line-height:1.6;">' . esc_html__( 'Faridpur Web Host — ওয়েবসাইট ডিজাইন ও ডেভেলপমেন্ট, WooCommerce স্টোর, হোস্টিং ও মাসিক মেইনটেন্যান্স।', 'bd-plugins' ) . '</p>';
+		echo '<h2 style="color:#122e5e;"><span class="dashicons dashicons-admin-site" style="font-size:22px;width:22px;height:22px;color:#16a34a;"></span>' . esc_html__( 'আমাদের সার্ভিস', 'bd-payment-gateway' ) . '</h2>';
+		echo '<p style="color:#475569;line-height:1.6;">' . esc_html__( 'Faridpur Web Host — ওয়েবসাইট ডিজাইন ও ডেভেলপমেন্ট, WooCommerce স্টোর, হোস্টিং ও মাসিক মেইনটেন্যান্স।', 'bd-payment-gateway' ) . '</p>';
 		echo '<ul class="bdp-check">';
-		echo '<li>' . esc_html__( 'ব্যবসায়িক ওয়েবসাইট ও অনলাইন শপ তৈরি', 'bd-plugins' ) . '</li>';
-		echo '<li>' . esc_html__( 'হোস্টিং: ৳১,৫৯৯/বছর থেকে (ফ্রি SSL ও মাইগ্রেশন)', 'bd-plugins' ) . '</li>';
-		echo '<li>' . esc_html__( 'মেইনটেন্যান্স ও স্পিড অপ্টিমাইজেশন', 'bd-plugins' ) . '</li>';
+		echo '<li>' . esc_html__( 'ব্যবসায়িক ওয়েবসাইট ও অনলাইন শপ তৈরি', 'bd-payment-gateway' ) . '</li>';
+		echo '<li>' . esc_html__( 'হোস্টিং: ৳১,৫৯৯/বছর থেকে (ফ্রি SSL ও মাইগ্রেশন)', 'bd-payment-gateway' ) . '</li>';
+		echo '<li>' . esc_html__( 'মেইনটেন্যান্স ও স্পিড অপ্টিমাইজেশন', 'bd-payment-gateway' ) . '</li>';
 		echo '</ul>';
-		echo '<p style="margin:12px 0 0;"><a class="button button-primary" style="border-radius:8px;padding:4px 16px;" target="_blank" rel="noopener" href="https://smrabby.com/services/">' . esc_html__( 'সার্ভিস ও প্রাইস দেখুন', 'bd-plugins' ) . '</a> <a class="button" style="border-radius:8px;padding:4px 16px;" target="_blank" rel="noopener" href="https://faridpurwebhost.com">Faridpur Web Host</a></p>';
+		echo '<p style="margin:12px 0 0;"><a class="button button-primary" style="border-radius:8px;padding:4px 16px;" target="_blank" rel="noopener" href="https://smrabby.com/services/">' . esc_html__( 'সার্ভিস ও প্রাইস দেখুন', 'bd-payment-gateway' ) . '</a> <a class="button" style="border-radius:8px;padding:4px 16px;" target="_blank" rel="noopener" href="https://faridpurwebhost.com">Faridpur Web Host</a></p>';
 		echo '</div>';
 		// About / stats card
 		echo '<div class="bdp-card" style="background:#fff;border:1px solid #e2e8f0;">';
-		echo '<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;"><div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#122e5e,#16a34a);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;">RI</div><div><h2 style="color:#122e5e;margin:0;">Md. Rabby Islam</h2><span style="color:#64748b;font-size:12.5px;">' . esc_html__( 'ওয়েব ডেভেলপার ও উদ্যোক্তা, ফরিদপুর', 'bd-plugins' ) . '</span></div></div>';
-		echo '<p style="color:#475569;line-height:1.6;">' . esc_html__( 'বাংলাদেশি ছোট ব্যবসা ও অনলাইন শপের জন্য ব্যবহারিক টুল তৈরি করেন।', 'bd-plugins' ) . '</p>';
+		echo '<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;"><div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#122e5e,#16a34a);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;">RI</div><div><h2 style="color:#122e5e;margin:0;">Md. Rabby Islam</h2><span style="color:#64748b;font-size:12.5px;">' . esc_html__( 'ওয়েব ডেভেলপার ও উদ্যোক্তা, ফরিদপুর', 'bd-payment-gateway' ) . '</span></div></div>';
+		echo '<p style="color:#475569;line-height:1.6;">' . esc_html__( 'বাংলাদেশি ছোট ব্যবসা ও অনলাইন শপের জন্য ব্যবহারিক টুল তৈরি করেন।', 'bd-payment-gateway' ) . '</p>';
 		echo '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0;">';
-		echo '<div class="bdp-stat"><b>৭+</b><span>' . esc_html__( 'বছরের অভিজ্ঞতা', 'bd-plugins' ) . '</span></div>';
-		echo '<div class="bdp-stat"><b>২৫০+</b><span>' . esc_html__( 'প্রজেক্ট', 'bd-plugins' ) . '</span></div>';
-		echo '<div class="bdp-stat"><b>১২০+</b><span>' . esc_html__( 'ক্লায়েন্ট', 'bd-plugins' ) . '</span></div>';
+		echo '<div class="bdp-stat"><b>৭+</b><span>' . esc_html__( 'বছরের অভিজ্ঞতা', 'bd-payment-gateway' ) . '</span></div>';
+		echo '<div class="bdp-stat"><b>২৫০+</b><span>' . esc_html__( 'প্রজেক্ট', 'bd-payment-gateway' ) . '</span></div>';
+		echo '<div class="bdp-stat"><b>১২০+</b><span>' . esc_html__( 'ক্লায়েন্ট', 'bd-payment-gateway' ) . '</span></div>';
 		echo '</div>';
-		echo '<p><span class="bdp-chip">🛡 ' . esc_html__( 'ব্লক হওয়া অর্ডার:', 'bd-plugins' ) . ' ' . esc_html( $blocked ) . '</span></p>';
-		echo '<p style="margin:6px 0 0;"><a class="button" style="border-radius:8px;padding:4px 16px;" target="_blank" rel="noopener" href="https://smrabby.com">' . esc_html__( 'smrabby.com দেখুন', 'bd-plugins' ) . '</a></p>';
+		echo '<p><span class="bdp-chip">🛡 ' . esc_html__( 'ব্লক হওয়া অর্ডার:', 'bd-payment-gateway' ) . ' ' . esc_html( $blocked ) . '</span></p>';
+		echo '<p style="margin:6px 0 0;"><a class="button" style="border-radius:8px;padding:4px 16px;" target="_blank" rel="noopener" href="https://smrabby.com">' . esc_html__( 'smrabby.com দেখুন', 'bd-payment-gateway' ) . '</a></p>';
 		echo '</div>';
 		echo '</div>';
 		echo '<p style="color:#94a3b8;margin-top:18px;">BD Plugins © ' . esc_html( gmdate( 'Y' ) ) . ' Md. Rabby Islam · <a href="https://smrabby.com" target="_blank" rel="noopener">smrabby.com</a></p>';
@@ -501,7 +501,7 @@ if ( ! function_exists( 'bdplugins_register_parent_menu' ) ) {
 add_action( 'admin_menu', function () {
 	bdplugins_register_parent_menu();
 	add_submenu_page(
-		'bd-plugins',
+		'bd-payment-gateway',
 		__( 'BD Payment Gateway', 'bd-payment-gateway' ),
 		__( 'Payment Gateway', 'bd-payment-gateway' ),
 		'manage_woocommerce',
@@ -512,8 +512,8 @@ add_action( 'admin_menu', function () {
 
 function bdpg_menu_page() {
 	if ( isset( $_POST['bdpg_add_gateway'] ) && check_admin_referer( 'bdpg_gateways' ) ) {
-		$name  = sanitize_text_field( wp_unslash( $_POST['bdpg_gw_name'] ) );
-		$color = sanitize_hex_color( wp_unslash( $_POST['bdpg_gw_color'] ) );
+		$name  = sanitize_text_field( wp_unslash( $_POST['bdpg_gw_name'] ?? '' ) );
+		$color = sanitize_hex_color( wp_unslash( $_POST['bdpg_gw_color'] ?? '' ) );
 		if ( '' !== $name ) {
 			$list = bdpg_custom_gateways();
 			$slug = 'bdpg_' . sanitize_title( $name );
@@ -535,8 +535,8 @@ function bdpg_menu_page() {
 	}
 	if ( isset( $_POST['bdpg_edit_gateway'] ) && check_admin_referer( 'bdpg_gateways' ) ) {
 		$id    = sanitize_text_field( wp_unslash( $_POST['bdpg_edit_gateway'] ) );
-		$name  = sanitize_text_field( wp_unslash( $_POST['bdpg_gw_name_edit'] ) );
-		$color = sanitize_hex_color( wp_unslash( $_POST['bdpg_gw_color_edit'] ) );
+		$name  = sanitize_text_field( wp_unslash( $_POST['bdpg_gw_name_edit'] ?? '' ) );
+		$color = sanitize_hex_color( wp_unslash( $_POST['bdpg_gw_color_edit'] ?? '' ) );
 		$list  = bdpg_custom_gateways();
 		foreach ( $list as &$g ) {
 			if ( $g['id'] === $id ) {
@@ -692,7 +692,7 @@ function bdpg_en_map() {
 	);
 }
 add_filter( 'gettext', function ( $translation, $text, $domain ) {
-	if ( in_array( $domain, array( 'bd-payment-gateway', 'bd-plugins' ), true ) && 'en' === get_option( 'bdplugins_lang', 'bn' ) ) {
+	if ( in_array( $domain, array( 'bd-payment-gateway', 'bd-payment-gateway' ), true ) && 'en' === get_option( 'bdplugins_lang', 'bn' ) ) {
 		$map = bdpg_en_map();
 		if ( isset( $map[ $text ] ) ) { return $map[ $text ]; }
 	}
