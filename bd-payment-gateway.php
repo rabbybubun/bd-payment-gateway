@@ -3,7 +3,7 @@
  * Plugin Name:       BD Payment Gateway – bKash, Nagad, Rocket for WooCommerce
  * Plugin URI:        https://smrabby.com
  * Description:       Accept bKash, Nagad and Rocket payments in WooCommerce with Bangla instructions, QR code, TrxID verification, partial (advance + COD) payments and gateway fees.
- * Version:           1.3.0
+ * Version:           1.3.1
  * Author:            Md. Rabby Islam
  * Author URI:        https://smrabby.com
  * License:           GPL-2.0-or-later
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BDPG_VERSION', '1.3.0' );
+define( 'BDPG_VERSION', '1.3.1' );
 
 function bdpg_trxid_used( $trxid, $exclude_order_id = 0 ) {
 	$trxid = sanitize_text_field( $trxid );
@@ -625,6 +625,10 @@ function bdpg_en_map() {
 		'সেটিংস' => 'Settings',
 		'হোস্টিং: ৳১,৫৯৯/বছর থেকে (ফ্রি SSL ও মাইগ্রেশন)' => 'Hosting from ৳1,599/year (free SSL & migration)',
 		'ভাষা / Language:' => 'Language:',
+		'সেটিংস এক্সপোর্ট / ইমপোর্ট' => 'Settings export / import',
+		'এক সাইটের সেটিংস অন্য সাইটে নিতে JSON ফাইল ডাউনলোড করে সেখানে ইমপোর্ট করুন।' => 'Download the JSON file to move settings to another site, then import it there.',
+		'সেটিংস ডাউনলোড (JSON)' => 'Download settings (JSON)',
+		'ইমপোর্ট করুন' => 'Import',
 		'আজকের অর্ডার' => 'Orders today',
 		'আজকের COD অর্ডার' => 'COD orders today',
 		'আজকের অগ্রিম সংগ্রহ' => 'Advance collected today',
